@@ -97,7 +97,7 @@ This presentation made in R Markdown.
 
 The file is available at:
 
-https://github.com/jnmaloof/Hypocotyl_Genomic_prediction/Genomic_Prediction_IntBio.Rmd
+https://github.com/jnmaloof/Hypocotyl_Genomic_Selection/blob/master/Genomic_Prediction_IntBio.Rmd
 
 (Or on IntBio Google Drive)
 
