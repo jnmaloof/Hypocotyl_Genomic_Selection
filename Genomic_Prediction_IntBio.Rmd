@@ -1,7 +1,7 @@
 ---
 title: "Getting Started with Genomic Prediction"
 author: "Julin Maloof"
-date: "Updated April 23, 2025"
+date: "Updated December 01, 2026"
 output: 
   ioslides_presentation:
     center: false
@@ -150,7 +150,7 @@ $growth \sim \beta0 + \beta3*SNP3$
 
 ...
 
-$growth \sim  \beta * SNP5000000$
+$growth \sim  \beta0 + \beta5000000* SNP5000000$
 
 * Genomic prediction fits a model to all markers simultaneously
 
@@ -236,7 +236,7 @@ pheno <- as.data.frame(pheno)
 ## bigRR
 
 * Package bigRR (big Ridge Regression) uses optimized code to fit penalized Ridge Regression models.  
-* Enables separate shrinkage parameters to be used for each marker, in a two-step process
+* Enables separate shrinkage parameters (penalties) to be used for each marker, in a two-step process
 
 ```{r, include=FALSE, eval=TRUE}
 bigRR1 <- FitBigRR(phenotype = pheno$high.RFR,genotype = geno.center)
@@ -322,3 +322,23 @@ grid.arrange(pl.cor,pl.CV.example,ncol=2, widths=c(3,5))
 ```
 
 Not awesome, but this is a v. small sample size (169 plants)
+
+## rrBLUP instead of bigRR
+
+`bigRR` is no longer maintained, and while I can get it to run, it seems best to use a maintained package
+
+Today's demo uses `rrBLUP`.
+
+* Similar to bigRR it is doing a penalized regression (ridge regression)
+* It does NOT allow for different shrinkage penalties on different SNPs
+* It creates a matrix of genetic relatedness and does the regression on that instead of individual markers
+* My matrix math is not good, but apparently this works out the same as using a SNP matrix (with a single penalty value)
+
+## Steps in today's demo
+
+* load the pheno data.  choice of F2s, all crosses, all data
+* load the geno data.  choice of low correlation pruned snps (`pca_snps`) or full set (`full`)
+* define the genetic matrix (A matrix)
+* create PCs
+* compare predictions using PCs alone, genotypes alone, PCs + genotypes
+* Use cross fold validation (group difference crosses into different folds vs random folds)
