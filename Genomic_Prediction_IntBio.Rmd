@@ -340,5 +340,5 @@ Today's demo uses `rrBLUP`.
 * load the geno data.  choice of low correlation pruned snps (`pca_snps`) or full set (`full`)
 * define the genetic matrix (A matrix)
 * create PCs
-* compare predictions using PCs alone, genotypes alone, PCs + genotypes
+* compare predictions using PCs alone, genotypes alone, PCs + genotypes, and genotypes + bed
 * Use cross fold validation (group difference crosses into different folds vs random folds)
